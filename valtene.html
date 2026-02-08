@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Page 1 Styles */
+        .page-1 {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .page-1 img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .question {
+            font-size: 48px;
+            font-family: 'Brush Script MT', cursive;
+            color: #ff1493;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Georgia', serif;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #ddd 0%, #f0f0f0 100%);
+            color: #666;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        /* Page 2 Styles */
+        .page-2 {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-2.active {
+            display: block;
+        }
+
+        .page-2 img {
+            width: 350px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .knew-it {
+            font-size: 56px;
+            font-family: 'Brush Script MT', cursive;
+            color: #ff1493;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: bounce 1s ease-in-out;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .love-message {
+            font-size: 22px;
+            color: #d4145a;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-style: italic;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: fixed;
+            bottom: -50px;
+            font-size: 30px;
+            animation: float-up 6s linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes float-up {
+            0% {
+                bottom: -50px;
+                opacity: 1;
+            }
+            100% {
+                bottom: 110vh;
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Page 1: Question -->
+    <div class="page-1" id="page1">
+        <img src="https://tenor.com/view/dudu-wearing-glasses-standing-nice-cute-funny-bear-gif-3741906134197657056" alt="Valentine GIF">
+        <div class="question">Will you be my Valentine?</div>
+        <div class="buttons-container">
+            <button id="yesBtn">Yes! 💕</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Response -->
+    <div class="page-2" id="page2">
+        <img src="https://tenor.com/view/bubu-bubu-dudu-dudu-bear-karadi-gif-1717058613202827061" alt="Happy GIF">
+        <div class="knew-it">I knew it! 💖</div>
+        <div class="love-message">
+            You've just made my heart skip a beat! Every moment with you feels like magic, 
+            and I can't wait to create more beautiful memories together. 
+            You're my favorite person, my best friend, and my forever Valentine. 💕
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+
+        // Make "No" button run away on hover in circular pattern
+        let angle = 0;
+        noBtn.addEventListener('mouseenter', () => {
+            const radius = 150; // Distance from center (Yes button area)
+            const centerX = 0; // Relative to buttons container center
+            const centerY = 0;
+            
+            // Move in circular pattern
+            angle += 45; // Increment angle for circular movement
+            const radians = (angle * Math.PI) / 180;
+            
+            const newX = centerX + radius * Math.cos(radians);
+            const newY = centerY + radius * Math.sin(radians);
+            
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        });
+
+        // Handle "Yes" button click
+        yesBtn.addEventListener('click', () => {
+            page1.classList.add('hidden');
+            page2.classList.add('active');
+            createFloatingHearts();
+        });
+
+        // Create floating hearts
+        function createFloatingHearts() {
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💝', '💘'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                
+                document.body.appendChild(heart);
+                
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
